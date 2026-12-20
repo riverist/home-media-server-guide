@@ -2,6 +2,8 @@
 
 A practical, AI-assisted guide to building a private Jellyfin media server that organizes **lawfully authorized** downloads automatically and keeps working without a daily-use computer.
 
+The goal is a hands-free media pipeline: paste an authorized magnet link into a private browser-based download page and walk away. Your home server downloads the file, identifies and names it, preserves subtitles, moves it into the appropriate library, and makes it available in Jellyfin for streaming on a TV, phone or computer. No manual file transfers or renaming, and your everyday PC can be switched off. Only exceptions that need your judgment should interrupt the workflow.
+
 > **Legal use only:** Download and share only material you have the legal right or permission to receive and distribute. A VPN does not make unauthorized downloading legal. This project does not recommend or provide unauthorized sources.
 
 ## Start here
