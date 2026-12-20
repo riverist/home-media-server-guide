@@ -20,15 +20,15 @@ Use this guide to create my personalized interactive local home media server set
 
 ## 1. What we're building
 
-Imagine a private streaming service for your household. You choose a legitimate media file, torrent or magnet link, add it from a browser, and walk away. A computer in your house downloads it, organizes it and puts it into Jellyfin. Your television, phone and laptop can browse and play the new item. The computer you used to submit the link can be turned off.
+Imagine a private streaming service for your household. You choose a legitimate media file, [torrent](https://bittorrent.org/beps/bep_0003.html) or [magnet link](https://bittorrent.org/beps/bep_0009.html), add it from a browser, and walk away. A computer in your house downloads it, organizes it and puts it into [Jellyfin](https://jellyfin.org/). Your television, phone and laptop can browse and play the new item. The computer you used to submit the link can be turned off.
 
-This is a blueprint informed by several weeks of real-world server troubleshooting. The individual technologies are established; the simplified combination below is a proposed new installation, not a claim that it has already been tested on your computer. Your setup assistant must verify the whole chain before calling it finished. Download, distribute and share only content you have the rights or permission to use. BitTorrent is a transport, not a source of permission.
+This is a blueprint informed by several weeks of real-world server troubleshooting. The individual technologies are established; the simplified combination below is a proposed new installation, not a claim that it has already been tested on your computer. Your setup assistant must verify the whole chain before calling it finished. Download, distribute and share only content you have the rights or permission to use. [BitTorrent](https://bittorrent.org/beps/bep_0003.html) is a transport, not a source of permission.
 
 ### How it works
 
 1. Your phone or PC opens the server's private download page and adds an authorized link or torrent file.
 
-2. qBittorrent downloads to an isolated working folder on the server itself.
+2. [qBittorrent](https://www.qbittorrent.org/) downloads to an isolated working folder on the server itself.
 
 3. A small local organizer examines completed jobs, matches the media, preserves subtitles and publishes it to the appropriate library.
 
@@ -45,7 +45,7 @@ The goal is not literally zero maintenance. A drive can fail; a provider can req
 - A computer you can leave running, a working Ethernet connection and adequate power.
 - Identified system and media storage, verified independent backups of existing data, and a spare USB installer if changing the OS.
 - A regular computer or phone to control the server and at least one actual playback device.
-- A password manager, access to your home router for DHCP reservation if necessary, and an AI assistant that can actually operate a connected computer. Optional: a compatible commercial VPN account, a Tailscale account, and subtitle-provider credentials.
+- A password manager, access to your home router for DHCP reservation if necessary, and an AI assistant that can actually operate a connected computer. Optional: a compatible commercial VPN account, a [Tailscale](https://tailscale.com/) account, and subtitle-provider credentials.
 - A private place to preserve the configuration and recovery instructions. No permanent paid subscription to Jellyfin is required.
 
 ## 2. Before installing anything: the setup questionnaire
@@ -91,7 +91,7 @@ Give the following questions to your AI setup assistant. It should inspect the m
 - Is the goal manual selection of a link followed by automatic import, or manually adding files you already own? Do you want both? Do not assume automated web searching or downloading is wanted.
 - How much are you willing to spend, if anything, on hardware, drives, electricity, UPS or optional services? Start with what you already own.
 - Who will be responsible for the occasional approval, disk replacement or credential renewal? Where should a genuine failure notification go? Do you want daily summaries or only actionable errors?
-- Do you have a password manager? Can the AI work on a connected LAN computer and securely authenticate to the server? Is a private Git repository available for sanitized configuration and maintenance notes?
+- Do you have a password manager? Can the AI work on a connected LAN computer and securely authenticate to the server? Is a private [Git](https://git-scm.com/) repository available for sanitized configuration and maintenance notes?
 - Are other services planned (home automation, games, photos or backups)? This determines whether virtualization is justified.
 
 Once answered, the assistant should give you a one-page inventory, recommended architecture, storage budget, what it will install, what it will not touch, and the specific approvals it needs. A missing detail should not stop independent work.
@@ -100,7 +100,7 @@ Once answered, the assistant should give you a one-page inventory, recommended a
 
 ### The recommended starting point
 
-One dedicated, wired computer running Debian stable (or another currently supported Linux distribution the owner already knows). Run Jellyfin, a headless qBittorrent server and, only if needed, an isolated VPN using containers managed by Docker Compose. Tailscale is optional for private remote playback. Keep the organizer and monitoring small and local. Use native packages instead if these provide the same verified isolation and easier maintenance on your machine.
+One dedicated, wired computer running [Debian](https://www.debian.org/) stable (or another currently supported Linux distribution the owner already knows). Run Jellyfin, a headless qBittorrent server and, only if needed, an isolated VPN using containers managed by [Docker Compose](https://docs.docker.com/compose/). Tailscale is optional for private remote playback. Keep the organizer and monitoring small and local. Use native packages instead if these provide the same verified isolation and easier maintenance on your machine.
 
 A container is a packaged application with its own dependencies; Compose describes the applications and their settings in a reproducible configuration file. It is not a separate virtual computer for every app.
 
@@ -114,7 +114,7 @@ A container is a packaged application with its own dependencies; Compose describ
 
 A media-only server does not need a hypervisor, Windows desktop, router file share, separate download VM, separate Jellyfin VM and inter-VM transfer service. Each new network hop and storage boundary is another failure point. A single Linux host with service-level separation is simpler to install, repair, back up and reboot. Its limitation is that a host or disk failure still affects everything on that host; protect the data and test recovery.
 
-If the existing host already runs Proxmox for home automation or game servers, keep it rather than needlessly rebuild it. Consider one dedicated media guest with a locally mounted/passed-through data disk, not separate guests for every media task. Keep existing services separate. Proxmox is useful for deliberate VM isolation and backup management, but requires more administration and recovery paths. [Proxmox documentation](https://pve.proxmox.com/pve-docs/).
+If the existing host already runs [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) for home automation or game servers, keep it rather than needlessly rebuild it. Consider one dedicated media guest with a locally mounted/passed-through data disk, not separate guests for every media task. Keep existing services separate. Proxmox is useful for deliberate VM isolation and backup management, but requires more administration and recovery paths. [Proxmox documentation](https://pve.proxmox.com/pve-docs/).
 
 Already own a NAS with a well-supported app/container platform? Use it if hardware playback and the storage paths pass the tests. If Windows must remain, install supported native services on the always-on machine and give the downloader a dedicated local disk and proven application-specific network policy; Docker Desktop/WSL introduces more moving parts. Do not make the daily-use desktop a required participant.
 
@@ -156,7 +156,7 @@ These are the checkpoints a human should recognize. The setup assistant should h
 
 You: connect the server to power and Ethernet, connect the intended data and backup drives, and establish a usable local console. Identify any irreplaceable disks or data. Approve an OS installation only after the assistant identifies the exact target by model, serial and capacity and verifies backups; never guess based on drive letters.
 
-Assistant: inspect the existing hardware, SMART information where available, available capacity and network. If Linux is not already installed and a clean installation is approved, prepare and verify the installer. Use [Debian's official downloads](https://www.debian.org/download) and [installation manual](https://www.debian.org/releases/stable/installmanual). Enable SSH during installation if appropriate, and use the console at first to establish a trusted host identity.
+Assistant: inspect the existing hardware, SMART information where available, available capacity and network. If Linux is not already installed and a clean installation is approved, prepare and verify the installer. Use [Debian's official downloads](https://www.debian.org/download) and [installation manual](https://www.debian.org/releases/stable/installmanual). Enable SSH (using [OpenSSH](https://www.openssh.org/)) during installation if appropriate, and use the console at first to establish a trusted host identity.
 
 Set the hostname, DHCP reservation on the router, timezone, automatic boot after power loss if supported, no sleep on AC, and a non-admin everyday account. After reboot, confirm that the server boots headless and reaches the LAN. Test a clean shutdown. If using a laptop, consider battery condition, safe ventilation and lid behavior.
 
@@ -188,7 +188,7 @@ Done when: both services start with persistent configuration and only the intend
 
 A commercial VPN and Tailscale serve different purposes. The commercial VPN is optional for lawful download privacy; Tailscale is for your own devices to reach one another. Never place Jellyfin, the entire Linux host, SSH or Tailscale behind a download-only VPN by default. A download outage should not prevent local playback or management.
 
-If you already subscribe to a suitable provider, consider the [Gluetun VPN container](https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md) inside the same Compose stack. It provides a dedicated VPN network for the download client and [connection health monitoring](https://github.com/qdm12/gluetun-wiki/blob/main/faq/healthcheck.md). Check whether your provider and protocol are supported; e.g. [NordVPN provider instructions](https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/nordvpn.md). This is a proposed simplification, not a guarantee of compatibility with every VPN account or router.
+If you already subscribe to a suitable provider, consider the [Gluetun VPN container](https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md) inside the same Compose stack. It provides a dedicated VPN network for the download client and [connection health monitoring](https://github.com/qdm12/gluetun-wiki/blob/main/faq/healthcheck.md). Check whether your provider and protocol are supported; e.g. [NordVPN](https://nordvpn.com/) ([provider instructions](https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/nordvpn.md)). This is a proposed simplification, not a guarantee of compatibility with every VPN account or router.
 
 You: sign in once via the legitimate provider workflow and supply any required service credentials through a protected local mechanism. If you don't want a VPN, tell the assistant explicitly.
 
@@ -280,7 +280,7 @@ These are real categories from the original home-server experience. Some were re
 - Router-attached media and Windows share dependency: playback stuttered and regular file transfers depended on a desktop and network shares. A dedicated wired host with directly attached media avoids that path. Ethernet, GPU, codec and client tests still matter.
 - Repeated full-disk crises: the desktop filled, then the small guest staging disk filled even while the bulk drive had plenty of capacity. Size the real data filesystem and reserve bytes across jobs. No tiny guest staging disk by default.
 - Duplicate storage during completion: separate container bind mounts caused full copies during Working-to-Completed moves. Use one common mount, test rename behavior, and use verified cleanup receipts. Distinguish physical disk space from guest or logical allocation.
-- Samba intermittently failed to create even tiny directories; direct disk writes passed. A test-share workaround succeeded, but it did not conclusively explain all later resume-data stalls. Remove SMB from the download and import path; use SMB only if needed for manual browsing.
+- [Samba](https://www.samba.org/) intermittently failed to create even tiny directories; direct disk writes passed. A test-share workaround succeeded, but it did not conclusively explain all later resume-data stalls. Remove SMB from the download and import path; use SMB only if needed for manual browsing.
 - VPN/client protocol mismatch and DNS: the VPN changed protocols, leaving the client bound to an inactive interface. Later, the protected guest could not reach its usual DNS path. Keep downloader network policy stable, validate DNS and fail-closed behavior; make other services independent.
 - Peer discovery and queues: some jobs had no peers or stalled waiting for metadata; others were checking local data rather than transferring. A listing's seed number was not proof of live connectivity. Preserve valid source metadata, show actual client status, distinguish network, storage and swarm failures, and use an official known-good test to isolate system faults. Do not promise arbitrary download speed.
 - Files moved outside the client's knowledge caused missing resume paths; completed jobs continued sharing or left unnecessary folders. Use authenticated client state and a verified stop/remove/retention workflow, not blind file moves. Do not delete anything still needed by the client.

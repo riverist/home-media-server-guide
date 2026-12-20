@@ -1,8 +1,8 @@
 # The Low-Maintenance Home Media Server
 
-A practical, AI-assisted guide to building a private Jellyfin media server that organizes **lawfully authorized** downloads automatically and keeps working without a daily-use computer.
+A practical, AI-assisted guide to building a private [Jellyfin](https://jellyfin.org/) media server that organizes **lawfully authorized** downloads automatically and keeps working without a daily-use computer.
 
-The goal is a hands-free media pipeline: paste an authorized magnet link into a private browser-based download page and walk away. Your home server downloads the file, identifies and names it, preserves subtitles, moves it into the appropriate library, and makes it available in Jellyfin for streaming on a TV, phone or computer. No manual file transfers or renaming, and your everyday PC can be switched off. Only exceptions that need your judgment should interrupt the workflow.
+The goal is a hands-free media pipeline: paste an authorized [magnet link](https://bittorrent.org/beps/bep_0009.html) or [torrent file](https://bittorrent.org/beps/bep_0003.html) into a private browser-based download page and walk away. Your home server downloads the file with [qBittorrent](https://www.qbittorrent.org/), identifies and names it, preserves subtitles, moves it into the appropriate library, and makes it available in Jellyfin for streaming on a TV, phone or computer. No manual file transfers or renaming, and your everyday PC can be switched off. Only exceptions that need your judgment should interrupt the workflow.
 
 > **Legal use only:** Download and share only material you have the legal right or permission to receive and distribute. A VPN does not make unauthorized downloading legal. This project does not recommend or provide unauthorized sources.
 
@@ -22,7 +22,7 @@ A computer-connected AI or coding agent is best for hands-free work. A chat-only
 ## What's inside the guide?
 
 - A comprehensive setup questionnaire, with alternatives for different hardware, storage, operating systems and networks.
-- A proposed maintainable baseline: dedicated Linux host, direct-attached storage, independent services and optional private remote access.
+- A proposed maintainable baseline: dedicated [Debian Linux](https://www.debian.org/) host, direct-attached storage, independent services and optional private remote access.
 - Step-by-step installation and safety prerequisites, with official documentation links.
 - Download completion, media organization, subtitles, metadata, storage reservation, safe cleanup and Jellyfin indexing.
 - Automatic startup and recovery, independent control and monitoring, backups, and end-to-end acceptance tests.
